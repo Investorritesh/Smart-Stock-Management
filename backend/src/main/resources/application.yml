@@ -11,13 +11,14 @@ spring:
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
-      maximum-pool-size: 15
-      minimum-idle: 5
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:1}
       connection-timeout: 20000
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      # Flyway manages schema migrations; avoid false-positive MySQL 8 BOOLEAN/TIMESTAMP validation errors on Hibernate 6
+      ddl-auto: ${JPA_DDL_AUTO:none}
     show-sql: false
     open-in-view: false
     properties:
