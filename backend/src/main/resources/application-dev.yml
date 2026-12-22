@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+app:
+  seed:
+    enabled: ${SEED_DEMO_DATA:true}
+
+logging:
+  level:
+    com.smartstock: DEBUG
+    org.flywaydb: INFO

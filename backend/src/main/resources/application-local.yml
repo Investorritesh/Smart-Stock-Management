@@ -1,0 +1,26 @@
+# Optional local preview profile — uses a persistent file-backed H2 database in MySQL compatibility mode.
+# Default (dev/prod) profiles continue to use MySQL 8+ and Flyway migrations unchanged.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/smartstock_local;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+
+  flyway:
+    enabled: false
+
+app:
+  seed:
+    enabled: true
+
+logging:
+  level:
+    com.smartstock: INFO
+    org.springframework.security: WARN
